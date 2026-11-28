@@ -248,6 +248,16 @@ fileclose(inp)
 
 out = Output("mybyte_out.rsf")
 settype!(out, UInt8)
+setform!(out, "xdr")
+putint!(out,"n1",5)
+putint!(out,"n2",2)
+datawrite(out, UInt8[0, 0, 0, 0, 1, 0, 0, 0, 0, 0])
+fileclose(out)
+
+@test_throws "Unsupported type for xdr form: UInt8" rsf = RSF("mybyte_out.rsf")
+
+out = Output("mybyte_out.rsf")
+settype!(out, UInt8)
 setform!(out, "native")
 putint!(out,"n1",5)
 putint!(out,"n2",2)
