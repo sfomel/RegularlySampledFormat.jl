@@ -76,9 +76,10 @@ getshape(rsf::RSF) = size(rsf.data)
 """
 function Base.show(io::IO, f::RSF)
     println(io, "RSF:")
-    println(io, "  disk: $(f.file.file.headname) => $(f.file.file.dataname)")  
+    println(io, "  disk: $(f.file.file.dataname)")  
     println(io, "  data: $(eltype(f.data)) $(size(f.data))")
 end
+Base.show(io::IO, ::MIME"text/plain", f::RSF) = Base.show(io, f)
 
 """
     Extract integer, floating-point, and string parameters from the RSF file `rsf`.

@@ -663,9 +663,7 @@ end
     Display the RSF file represented by the `_RSF` struct in a human-readable format.
 """
 function Base.show(io::IO, f::_RSF)
-    println(io, "$(f.headname):")
-    println(io, "  in=\"$(f.dataname)\"")
-    println(io, "  type=$(f.type) form=$(f.form)")
+    println(io, "  in=\"$(f.dataname)\"type=$(f.type) form=$(f.form)")
     for i in 1:9
         ni = getpar(f, "n$i", Int)
         if ni == :none

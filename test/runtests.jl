@@ -118,7 +118,8 @@ setformat!(out, "native_char")
 fileclose(out)
 
 inp = Input("mytest.rsf")
-@show inp
+@test repr(inp) == "Input(  in=\"mytest.rsf@\"type=Float32 form=xdr\n  n1=10 d1=0.004 o1=0.0 label1=\"Time\" unit1=\"s\"\n)"
+@test repr("text/plain", inp) == "Input(  in=\"mytest.rsf@\"type=Float32 form=xdr\n  n1=10 d1=0.004 o1=0.0 label1=\"Time\" unit1=\"s\"\n)"
 
 @test gettype(inp) == Float32
 settype!(inp, Int32)
@@ -375,7 +376,7 @@ file = RSF("mytest.rsf")
 
 data = ones(Float32, 5, 4)
 file = RSF(data)
-@show file
+@test repr(file) == "RSF:\n  disk: $(file.file.file.dataname)\n  data: Float32 (5, 4)\n"	
 @test getshape(file) == (5, 4)
 @test getint(file, "n1") == 5
 @test getint(file, "n2") == 4
